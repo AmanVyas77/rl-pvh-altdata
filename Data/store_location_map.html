@@ -1,0 +1,1351 @@
+<!DOCTYPE html>
+<html>
+<head>
+    
+    <meta http-equiv="content-type" content="text/html; charset=UTF-8" />
+    <script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.3/dist/leaflet.js"></script>
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Leaflet.awesome-markers/2.0.2/leaflet.awesome-markers.js"></script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.3/dist/leaflet.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/css/bootstrap.min.css"/>
+    <link rel="stylesheet" href="https://netdna.bootstrapcdn.com/bootstrap/3.0.0/css/bootstrap-glyphicons.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.2.0/css/all.min.css"/>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/Leaflet.awesome-markers/2.0.2/leaflet.awesome-markers.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/python-visualization/folium/folium/templates/leaflet.awesome.rotate.min.css"/>
+    
+            <meta name="viewport" content="width=device-width,
+                initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+            <style>
+                #map_67cd709749a5694c5c5c51607210d6bb {
+                    position: relative;
+                    width: 100.0%;
+                    height: 100.0%;
+                    left: 0.0%;
+                    top: 0.0%;
+                }
+                .leaflet-container { font-size: 1rem; }
+            </style>
+
+            <style>html, body {
+                width: 100%;
+                height: 100%;
+                margin: 0;
+                padding: 0;
+            }
+            </style>
+
+            <style>#map {
+                position:absolute;
+                top:0;
+                bottom:0;
+                right:0;
+                left:0;
+                }
+            </style>
+
+            <script>
+                L_NO_TOUCH = false;
+                L_DISABLE_3D = false;
+            </script>
+
+        
+</head>
+<body>
+    
+    
+    <div style="position:fixed; bottom:50px; left:50px; width:220px;
+         background-color:rgba(20,20,30,0.9); border:1px solid #444;
+         border-radius:8px; padding:12px; font-family:Arial; font-size:12px;
+         color:#e0e0e0; z-index:9999;">
+    <b style="font-size:14px;">Store Tier Legend</b><br><br>
+    <i style="color:#66bb6a;">&#9679;</i> Tier 1 — Premium (HHI > $100K)<br>
+    <i style="color:#ffa726;">&#9679;</i> Tier 2 — Mid-Market ($60K–$100K)<br>
+    <i style="color:#ef5350;">&#9679;</i> Tier 3 — Mass/Outlet (HHI < $60K)<br>
+    </div>
+    
+    
+            <div class="folium-map" id="map_67cd709749a5694c5c5c51607210d6bb" ></div>
+        
+</body>
+<script>
+    
+    
+            var map_67cd709749a5694c5c5c51607210d6bb = L.map(
+                "map_67cd709749a5694c5c5c51607210d6bb",
+                {
+                    center: [39.5, -98.35],
+                    crs: L.CRS.EPSG3857,
+                    ...{
+  "zoom": 4,
+  "zoomControl": true,
+  "preferCanvas": false,
+}
+
+                }
+            );
+
+            
+
+        
+    
+            var tile_layer_73ce3a8e400b6d1f17b1ccecd1c2652f = L.tileLayer(
+                "https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png",
+                {
+  "minZoom": 0,
+  "maxZoom": 20,
+  "maxNativeZoom": 20,
+  "noWrap": false,
+  "attribution": "\u0026copy; \u003ca href=\"https://www.openstreetmap.org/copyright\"\u003eOpenStreetMap\u003c/a\u003e contributors \u0026copy; \u003ca href=\"https://carto.com/attributions\"\u003eCARTO\u003c/a\u003e",
+  "subdomains": "abcd",
+  "detectRetina": false,
+  "tms": false,
+  "opacity": 1,
+}
+
+            );
+        
+    
+            tile_layer_73ce3a8e400b6d1f17b1ccecd1c2652f.addTo(map_67cd709749a5694c5c5c51607210d6bb);
+        
+    
+            var feature_group_30791354b2f30c4ff0987af43c5cd343 = L.featureGroup(
+                {
+}
+            );
+        
+    
+            var marker_eacc334f8f0423438a56fa512b453179 = L.marker(
+                [40.7587, -73.9672],
+                {
+}
+            ).addTo(feature_group_30791354b2f30c4ff0987af43c5cd343);
+        
+    
+            var icon_b383277390cb8ce72b0138cee362f0bb = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "green",
+  "iconColor": "white",
+  "icon": "shopping-bag",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_1197f076d82bf686705db0abf7ef268d = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_5ad54caea88fadb2e4cc3b178b34666f = $(`<div id="html_5ad54caea88fadb2e4cc3b178b34666f" style="width: 100.0%; height: 100.0%;"><b>Ralph Lauren Flagship</b><br>Brand: Ralph Lauren<br>Type: Flagship<br>Tier: Tier 1 (Premium)<br>ZIP: 10022<br>Median HHI: $161,236<br>Median Home Value: $1,125,600</div>`)[0];
+                popup_1197f076d82bf686705db0abf7ef268d.setContent(html_5ad54caea88fadb2e4cc3b178b34666f);
+            
+        
+
+        marker_eacc334f8f0423438a56fa512b453179.bindPopup(popup_1197f076d82bf686705db0abf7ef268d)
+        ;
+
+        
+    
+    
+            marker_eacc334f8f0423438a56fa512b453179.bindTooltip(
+                `<div>
+                     Ralph Lauren — Flagship
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_eacc334f8f0423438a56fa512b453179.setIcon(icon_b383277390cb8ce72b0138cee362f0bb);
+            
+    
+            var marker_533f03f0eac2576dea6daea2207463e1 = L.marker(
+                [40.7649, -73.9635],
+                {
+}
+            ).addTo(feature_group_30791354b2f30c4ff0987af43c5cd343);
+        
+    
+            var icon_50a352b61cb866fe2dd5990d33a17b90 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "green",
+  "iconColor": "white",
+  "icon": "shopping-bag",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_0eaf974f39567320a5e8a0e17d62961d = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_8a7917b6ff74efae7faeab825e4529f6 = $(`<div id="html_8a7917b6ff74efae7faeab825e4529f6" style="width: 100.0%; height: 100.0%;"><b>Ralph Lauren Mansion</b><br>Brand: Ralph Lauren<br>Type: Flagship<br>Tier: Tier 1 (Premium)<br>ZIP: 10065<br>Median HHI: $158,276<br>Median Home Value: $1,522,200</div>`)[0];
+                popup_0eaf974f39567320a5e8a0e17d62961d.setContent(html_8a7917b6ff74efae7faeab825e4529f6);
+            
+        
+
+        marker_533f03f0eac2576dea6daea2207463e1.bindPopup(popup_0eaf974f39567320a5e8a0e17d62961d)
+        ;
+
+        
+    
+    
+            marker_533f03f0eac2576dea6daea2207463e1.bindTooltip(
+                `<div>
+                     Ralph Lauren — Flagship
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_533f03f0eac2576dea6daea2207463e1.setIcon(icon_50a352b61cb866fe2dd5990d33a17b90);
+            
+    
+            var marker_0e7ec95ce9300a7465f0c9a586aefec1 = L.marker(
+                [34.0901, -118.4065],
+                {
+}
+            ).addTo(feature_group_30791354b2f30c4ff0987af43c5cd343);
+        
+    
+            var icon_8a86c7c5f006c44f7cb1c20179fdc663 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "green",
+  "iconColor": "white",
+  "icon": "shopping-bag",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_c50ad024fc15fd294a642f922d13f7b3 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_c617d68032f74fd52194d4ced25725ab = $(`<div id="html_c617d68032f74fd52194d4ced25725ab" style="width: 100.0%; height: 100.0%;"><b>Ralph Lauren Beverly Hills</b><br>Brand: Ralph Lauren<br>Type: Flagship<br>Tier: Tier 1 (Premium)<br>ZIP: 90210<br>Median HHI: $172,285<br>Median Home Value: $2,000,001</div>`)[0];
+                popup_c50ad024fc15fd294a642f922d13f7b3.setContent(html_c617d68032f74fd52194d4ced25725ab);
+            
+        
+
+        marker_0e7ec95ce9300a7465f0c9a586aefec1.bindPopup(popup_c50ad024fc15fd294a642f922d13f7b3)
+        ;
+
+        
+    
+    
+            marker_0e7ec95ce9300a7465f0c9a586aefec1.bindTooltip(
+                `<div>
+                     Ralph Lauren — Flagship
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_0e7ec95ce9300a7465f0c9a586aefec1.setIcon(icon_8a86c7c5f006c44f7cb1c20179fdc663);
+            
+    
+            var marker_d6ec8114397108f292401d00ce0430c1 = L.marker(
+                [41.8929, -87.6244],
+                {
+}
+            ).addTo(feature_group_30791354b2f30c4ff0987af43c5cd343);
+        
+    
+            var icon_2d06d5ac8cbc80b92c26cdd44c0e77cc = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "green",
+  "iconColor": "white",
+  "icon": "shopping-bag",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_197312d8abb3c7d50a6567248efc3acc = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_d59f9fec8e0b6ba4ea9fbc58d5dd7e59 = $(`<div id="html_d59f9fec8e0b6ba4ea9fbc58d5dd7e59" style="width: 100.0%; height: 100.0%;"><b>Ralph Lauren Chicago</b><br>Brand: Ralph Lauren<br>Type: Flagship<br>Tier: Tier 1 (Premium)<br>ZIP: 60611<br>Median HHI: $126,812<br>Median Home Value: $655,500</div>`)[0];
+                popup_197312d8abb3c7d50a6567248efc3acc.setContent(html_d59f9fec8e0b6ba4ea9fbc58d5dd7e59);
+            
+        
+
+        marker_d6ec8114397108f292401d00ce0430c1.bindPopup(popup_197312d8abb3c7d50a6567248efc3acc)
+        ;
+
+        
+    
+    
+            marker_d6ec8114397108f292401d00ce0430c1.bindTooltip(
+                `<div>
+                     Ralph Lauren — Flagship
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_d6ec8114397108f292401d00ce0430c1.setIcon(icon_2d06d5ac8cbc80b92c26cdd44c0e77cc);
+            
+    
+            var marker_e0fbaa41aaeffbf657e8a7bfe6fefa5e = L.marker(
+                [40.7341, -74.0053],
+                {
+}
+            ).addTo(feature_group_30791354b2f30c4ff0987af43c5cd343);
+        
+    
+            var icon_c0bffb6641aca326fb5bfdfb6c677d89 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "green",
+  "iconColor": "white",
+  "icon": "shopping-bag",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_c5f5085acd6784644258a4f82123c76c = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_1917c703162c8cc8bba000ae9edc6b36 = $(`<div id="html_1917c703162c8cc8bba000ae9edc6b36" style="width: 100.0%; height: 100.0%;"><b>Ralph Lauren Bleecker Street</b><br>Brand: Ralph Lauren<br>Type: Full-Price<br>Tier: Tier 1 (Premium)<br>ZIP: 10014<br>Median HHI: $147,267<br>Median Home Value: $1,427,900</div>`)[0];
+                popup_c5f5085acd6784644258a4f82123c76c.setContent(html_1917c703162c8cc8bba000ae9edc6b36);
+            
+        
+
+        marker_e0fbaa41aaeffbf657e8a7bfe6fefa5e.bindPopup(popup_c5f5085acd6784644258a4f82123c76c)
+        ;
+
+        
+    
+    
+            marker_e0fbaa41aaeffbf657e8a7bfe6fefa5e.bindTooltip(
+                `<div>
+                     Ralph Lauren — Full-Price
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_e0fbaa41aaeffbf657e8a7bfe6fefa5e.setIcon(icon_c0bffb6641aca326fb5bfdfb6c677d89);
+            
+    
+            var marker_69b9e1e83a2cc8e9e6ff2167f7ac574c = L.marker(
+                [38.915, -77.0715],
+                {
+}
+            ).addTo(feature_group_30791354b2f30c4ff0987af43c5cd343);
+        
+    
+            var icon_62907205e9a5e836c38e36460c60e1a6 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "green",
+  "iconColor": "white",
+  "icon": "shopping-bag",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_cf57c0717c1f579eb5112afed121cb40 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_50a133e30621ecd35fcd16da148d75b9 = $(`<div id="html_50a133e30621ecd35fcd16da148d75b9" style="width: 100.0%; height: 100.0%;"><b>Ralph Lauren Georgetown</b><br>Brand: Ralph Lauren<br>Type: Full-Price<br>Tier: Tier 1 (Premium)<br>ZIP: 20007<br>Median HHI: $145,048<br>Median Home Value: $1,181,000</div>`)[0];
+                popup_cf57c0717c1f579eb5112afed121cb40.setContent(html_50a133e30621ecd35fcd16da148d75b9);
+            
+        
+
+        marker_69b9e1e83a2cc8e9e6ff2167f7ac574c.bindPopup(popup_cf57c0717c1f579eb5112afed121cb40)
+        ;
+
+        
+    
+    
+            marker_69b9e1e83a2cc8e9e6ff2167f7ac574c.bindTooltip(
+                `<div>
+                     Ralph Lauren — Full-Price
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_69b9e1e83a2cc8e9e6ff2167f7ac574c.setIcon(icon_62907205e9a5e836c38e36460c60e1a6);
+            
+    
+            var marker_9603a7783c8ca45ad3441517eff55b4d = L.marker(
+                [42.3489, -71.0773],
+                {
+}
+            ).addTo(feature_group_30791354b2f30c4ff0987af43c5cd343);
+        
+    
+            var icon_7d6b079da5169a422914bc0bfa880499 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "green",
+  "iconColor": "white",
+  "icon": "shopping-bag",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_62e2af0e6cd5f895b0bf8fe7fcee9000 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_b31af77ae5593b3a5fce8c7b9dabd3d8 = $(`<div id="html_b31af77ae5593b3a5fce8c7b9dabd3d8" style="width: 100.0%; height: 100.0%;"><b>Ralph Lauren Newbury Street</b><br>Brand: Ralph Lauren<br>Type: Full-Price<br>Tier: Tier 1 (Premium)<br>ZIP: 02116<br>Median HHI: $131,648<br>Median Home Value: $1,461,100</div>`)[0];
+                popup_62e2af0e6cd5f895b0bf8fe7fcee9000.setContent(html_b31af77ae5593b3a5fce8c7b9dabd3d8);
+            
+        
+
+        marker_9603a7783c8ca45ad3441517eff55b4d.bindPopup(popup_62e2af0e6cd5f895b0bf8fe7fcee9000)
+        ;
+
+        
+    
+    
+            marker_9603a7783c8ca45ad3441517eff55b4d.bindTooltip(
+                `<div>
+                     Ralph Lauren — Full-Price
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_9603a7783c8ca45ad3441517eff55b4d.setIcon(icon_7d6b079da5169a422914bc0bfa880499);
+            
+    
+            var marker_e22c1c7bb7140776b9347be8f029ef7e = L.marker(
+                [25.7907, -80.1334],
+                {
+}
+            ).addTo(feature_group_30791354b2f30c4ff0987af43c5cd343);
+        
+    
+            var icon_c84fcc8786412abc8e562823771f13b6 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "orange",
+  "iconColor": "white",
+  "icon": "shopping-bag",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_762be70164e181010b20e2522f6cd2b8 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_a86057f40ce9bec746c24c28325fc64b = $(`<div id="html_a86057f40ce9bec746c24c28325fc64b" style="width: 100.0%; height: 100.0%;"><b>Ralph Lauren Miami Beach</b><br>Brand: Ralph Lauren<br>Type: Full-Price<br>Tier: Tier 2 (Mid-Market)<br>ZIP: 33139<br>Median HHI: $60,971<br>Median Home Value: $476,000</div>`)[0];
+                popup_762be70164e181010b20e2522f6cd2b8.setContent(html_a86057f40ce9bec746c24c28325fc64b);
+            
+        
+
+        marker_e22c1c7bb7140776b9347be8f029ef7e.bindPopup(popup_762be70164e181010b20e2522f6cd2b8)
+        ;
+
+        
+    
+    
+            marker_e22c1c7bb7140776b9347be8f029ef7e.bindTooltip(
+                `<div>
+                     Ralph Lauren — Full-Price
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_e22c1c7bb7140776b9347be8f029ef7e.setIcon(icon_c84fcc8786412abc8e562823771f13b6);
+            
+    
+            var marker_fbeed0e44501d64cc8fe25229064c176 = L.marker(
+                [33.4942, -111.9261],
+                {
+}
+            ).addTo(feature_group_30791354b2f30c4ff0987af43c5cd343);
+        
+    
+            var icon_ee145e39da2379f11eff411849d7dab4 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "orange",
+  "iconColor": "white",
+  "icon": "shopping-bag",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_b30be985c7e1ee19da175f4523e13717 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_bbd0d5d255177c67610cfabb59214826 = $(`<div id="html_bbd0d5d255177c67610cfabb59214826" style="width: 100.0%; height: 100.0%;"><b>Ralph Lauren Scottsdale</b><br>Brand: Ralph Lauren<br>Type: Full-Price<br>Tier: Tier 2 (Mid-Market)<br>ZIP: 85251<br>Median HHI: $86,201<br>Median Home Value: $452,400</div>`)[0];
+                popup_b30be985c7e1ee19da175f4523e13717.setContent(html_bbd0d5d255177c67610cfabb59214826);
+            
+        
+
+        marker_fbeed0e44501d64cc8fe25229064c176.bindPopup(popup_b30be985c7e1ee19da175f4523e13717)
+        ;
+
+        
+    
+    
+            marker_fbeed0e44501d64cc8fe25229064c176.bindTooltip(
+                `<div>
+                     Ralph Lauren — Full-Price
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_fbeed0e44501d64cc8fe25229064c176.setIcon(icon_ee145e39da2379f11eff411849d7dab4);
+            
+    
+            var marker_2d0f2f327ab5477b62d475de0040c382 = L.marker(
+                [21.2776, -157.8256],
+                {
+}
+            ).addTo(feature_group_30791354b2f30c4ff0987af43c5cd343);
+        
+    
+            var icon_edc1e835cf9f387f604115d728a7900e = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "orange",
+  "iconColor": "white",
+  "icon": "shopping-bag",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_af888039de63aaba5d5e267db04f6c7d = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_759ff42c2b02b5ca7cce0f68dc036a31 = $(`<div id="html_759ff42c2b02b5ca7cce0f68dc036a31" style="width: 100.0%; height: 100.0%;"><b>Ralph Lauren Honolulu</b><br>Brand: Ralph Lauren<br>Type: Full-Price<br>Tier: Tier 2 (Mid-Market)<br>ZIP: 96815<br>Median HHI: $72,317<br>Median Home Value: $617,700</div>`)[0];
+                popup_af888039de63aaba5d5e267db04f6c7d.setContent(html_759ff42c2b02b5ca7cce0f68dc036a31);
+            
+        
+
+        marker_2d0f2f327ab5477b62d475de0040c382.bindPopup(popup_af888039de63aaba5d5e267db04f6c7d)
+        ;
+
+        
+    
+    
+            marker_2d0f2f327ab5477b62d475de0040c382.bindTooltip(
+                `<div>
+                     Ralph Lauren — Full-Price
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_2d0f2f327ab5477b62d475de0040c382.setIcon(icon_edc1e835cf9f387f604115d728a7900e);
+            
+    
+            var marker_dc454e47c48167ebfaca0fe94b1fa335 = L.marker(
+                [29.745, -95.463],
+                {
+}
+            ).addTo(feature_group_30791354b2f30c4ff0987af43c5cd343);
+        
+    
+            var icon_08711a6050fc9637949cb821988735ac = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "orange",
+  "iconColor": "white",
+  "icon": "shopping-bag",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_0792502aef965ee16ef298e360cfd3de = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_5d117de7d8e672cf0faf607a1d81fa61 = $(`<div id="html_5d117de7d8e672cf0faf607a1d81fa61" style="width: 100.0%; height: 100.0%;"><b>Ralph Lauren Houston</b><br>Brand: Ralph Lauren<br>Type: Full-Price<br>Tier: Tier 2 (Mid-Market)<br>ZIP: 77056<br>Median HHI: $97,097<br>Median Home Value: $809,900</div>`)[0];
+                popup_0792502aef965ee16ef298e360cfd3de.setContent(html_5d117de7d8e672cf0faf607a1d81fa61);
+            
+        
+
+        marker_dc454e47c48167ebfaca0fe94b1fa335.bindPopup(popup_0792502aef965ee16ef298e360cfd3de)
+        ;
+
+        
+    
+    
+            marker_dc454e47c48167ebfaca0fe94b1fa335.bindTooltip(
+                `<div>
+                     Ralph Lauren — Full-Price
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_dc454e47c48167ebfaca0fe94b1fa335.setIcon(icon_08711a6050fc9637949cb821988735ac);
+            
+    
+            var marker_fa1296b9ef29dc8d145744aa7d0c87ff = L.marker(
+                [32.7196, -117.1634],
+                {
+}
+            ).addTo(feature_group_30791354b2f30c4ff0987af43c5cd343);
+        
+    
+            var icon_108a5ded9d2aa07da30aa5469d984a72 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "orange",
+  "iconColor": "white",
+  "icon": "shopping-bag",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_3e0f0888df67a11bc8d392629f4f7c2c = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_f557f5b55193ca5d8eaa3ff5c5cea3e4 = $(`<div id="html_f557f5b55193ca5d8eaa3ff5c5cea3e4" style="width: 100.0%; height: 100.0%;"><b>Ralph Lauren San Diego</b><br>Brand: Ralph Lauren<br>Type: Full-Price<br>Tier: Tier 2 (Mid-Market)<br>ZIP: 92101<br>Median HHI: $86,403<br>Median Home Value: $751,800</div>`)[0];
+                popup_3e0f0888df67a11bc8d392629f4f7c2c.setContent(html_f557f5b55193ca5d8eaa3ff5c5cea3e4);
+            
+        
+
+        marker_fa1296b9ef29dc8d145744aa7d0c87ff.bindPopup(popup_3e0f0888df67a11bc8d392629f4f7c2c)
+        ;
+
+        
+    
+    
+            marker_fa1296b9ef29dc8d145744aa7d0c87ff.bindTooltip(
+                `<div>
+                     Ralph Lauren — Full-Price
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_fa1296b9ef29dc8d145744aa7d0c87ff.setIcon(icon_108a5ded9d2aa07da30aa5469d984a72);
+            
+    
+            var marker_1e5f0acd591ef0301eff407d068a31b1 = L.marker(
+                [26.7056, -80.0364],
+                {
+}
+            ).addTo(feature_group_30791354b2f30c4ff0987af43c5cd343);
+        
+    
+            var icon_849bb9edde3b95a2deb0391e4b9d3094 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "green",
+  "iconColor": "white",
+  "icon": "shopping-bag",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_914eb4e1a4bdadc28cb5f33a679267dd = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_4f2d7d2f106949a1a174c403dd447637 = $(`<div id="html_4f2d7d2f106949a1a174c403dd447637" style="width: 100.0%; height: 100.0%;"><b>Ralph Lauren Palm Beach</b><br>Brand: Ralph Lauren<br>Type: Full-Price<br>Tier: Tier 1 (Premium)<br>ZIP: 33480<br>Median HHI: $163,929<br>Median Home Value: $1,173,700</div>`)[0];
+                popup_914eb4e1a4bdadc28cb5f33a679267dd.setContent(html_4f2d7d2f106949a1a174c403dd447637);
+            
+        
+
+        marker_1e5f0acd591ef0301eff407d068a31b1.bindPopup(popup_914eb4e1a4bdadc28cb5f33a679267dd)
+        ;
+
+        
+    
+    
+            marker_1e5f0acd591ef0301eff407d068a31b1.bindTooltip(
+                `<div>
+                     Ralph Lauren — Full-Price
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_1e5f0acd591ef0301eff407d068a31b1.setIcon(icon_849bb9edde3b95a2deb0391e4b9d3094);
+            
+    
+            var marker_f3c1eb90f1eee99abb7f80e492ebe6ef = L.marker(
+                [37.793, -122.4078],
+                {
+}
+            ).addTo(feature_group_30791354b2f30c4ff0987af43c5cd343);
+        
+    
+            var icon_eafd75e30fea5ecaf0d1f4d29fc6653e = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "orange",
+  "iconColor": "white",
+  "icon": "shopping-bag",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_32b6c591752965c42a938a569fc750fb = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_e75b2cf98b6cdc16bd2e08edd43adba8 = $(`<div id="html_e75b2cf98b6cdc16bd2e08edd43adba8" style="width: 100.0%; height: 100.0%;"><b>Ralph Lauren San Francisco</b><br>Brand: Ralph Lauren<br>Type: Full-Price<br>Tier: Tier 2 (Mid-Market)<br>ZIP: 94108<br>Median HHI: $68,768<br>Median Home Value: $1,295,700</div>`)[0];
+                popup_32b6c591752965c42a938a569fc750fb.setContent(html_e75b2cf98b6cdc16bd2e08edd43adba8);
+            
+        
+
+        marker_f3c1eb90f1eee99abb7f80e492ebe6ef.bindPopup(popup_32b6c591752965c42a938a569fc750fb)
+        ;
+
+        
+    
+    
+            marker_f3c1eb90f1eee99abb7f80e492ebe6ef.bindTooltip(
+                `<div>
+                     Ralph Lauren — Full-Price
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_f3c1eb90f1eee99abb7f80e492ebe6ef.setIcon(icon_eafd75e30fea5ecaf0d1f4d29fc6653e);
+            
+    
+            var marker_d027b0dfa1bd989cc72f7dd5b4f536fb = L.marker(
+                [33.8466, -84.3625],
+                {
+}
+            ).addTo(feature_group_30791354b2f30c4ff0987af43c5cd343);
+        
+    
+            var icon_1e6735549f6ffbef88b79743a888dc40 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "green",
+  "iconColor": "white",
+  "icon": "shopping-bag",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_3a4964471511ac8d5eaecb4bd66e7691 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_cd4ef8f6e3a68437d023b5f12dcdb540 = $(`<div id="html_cd4ef8f6e3a68437d023b5f12dcdb540" style="width: 100.0%; height: 100.0%;"><b>Ralph Lauren Atlanta</b><br>Brand: Ralph Lauren<br>Type: Full-Price<br>Tier: Tier 1 (Premium)<br>ZIP: 30326<br>Median HHI: $110,208<br>Median Home Value: $464,300</div>`)[0];
+                popup_3a4964471511ac8d5eaecb4bd66e7691.setContent(html_cd4ef8f6e3a68437d023b5f12dcdb540);
+            
+        
+
+        marker_d027b0dfa1bd989cc72f7dd5b4f536fb.bindPopup(popup_3a4964471511ac8d5eaecb4bd66e7691)
+        ;
+
+        
+    
+    
+            marker_d027b0dfa1bd989cc72f7dd5b4f536fb.bindTooltip(
+                `<div>
+                     Ralph Lauren — Full-Price
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_d027b0dfa1bd989cc72f7dd5b4f536fb.setIcon(icon_1e6735549f6ffbef88b79743a888dc40);
+            
+    
+            var marker_079008edd60f59ce5f88056b0c1b95d3 = L.marker(
+                [40.7766, -73.9533],
+                {
+}
+            ).addTo(feature_group_30791354b2f30c4ff0987af43c5cd343);
+        
+    
+            var icon_3ce901541e2730536421573e642b785e = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "green",
+  "iconColor": "white",
+  "icon": "shopping-bag",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_2d9f69fcd4dd44df3a4084d65787cdb0 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_4294f2168855c1f00288d7aac53fe822 = $(`<div id="html_4294f2168855c1f00288d7aac53fe822" style="width: 100.0%; height: 100.0%;"><b>Ralph Lauren Upper East Side</b><br>Brand: Ralph Lauren<br>Type: Full-Price<br>Tier: Tier 1 (Premium)<br>ZIP: 10028<br>Median HHI: $160,244<br>Median Home Value: $1,572,100</div>`)[0];
+                popup_2d9f69fcd4dd44df3a4084d65787cdb0.setContent(html_4294f2168855c1f00288d7aac53fe822);
+            
+        
+
+        marker_079008edd60f59ce5f88056b0c1b95d3.bindPopup(popup_2d9f69fcd4dd44df3a4084d65787cdb0)
+        ;
+
+        
+    
+    
+            marker_079008edd60f59ce5f88056b0c1b95d3.bindTooltip(
+                `<div>
+                     Ralph Lauren — Full-Price
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_079008edd60f59ce5f88056b0c1b95d3.setIcon(icon_3ce901541e2730536421573e642b785e);
+            
+    
+            feature_group_30791354b2f30c4ff0987af43c5cd343.addTo(map_67cd709749a5694c5c5c51607210d6bb);
+        
+    
+            var feature_group_a15862e35d52715fcc0e2added7ae71b = L.featureGroup(
+                {
+}
+            );
+        
+    
+            var marker_4939b549812bd7c893fa32bcde2b80c0 = L.marker(
+                [40.7587, -73.9672],
+                {
+}
+            ).addTo(feature_group_a15862e35d52715fcc0e2added7ae71b);
+        
+    
+            var icon_723da5b3970fc7cd543269c5825fe3c9 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "green",
+  "iconColor": "white",
+  "icon": "shopping-bag",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_726a25d1f1a2845bc2f32e3360e4b1cb = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_6199e20234fd1d91e84944048865af2d = $(`<div id="html_6199e20234fd1d91e84944048865af2d" style="width: 100.0%; height: 100.0%;"><b>Tommy Hilfiger Flagship</b><br>Brand: Tommy Hilfiger<br>Type: Flagship<br>Tier: Tier 1 (Premium)<br>ZIP: 10022<br>Median HHI: $161,236<br>Median Home Value: $1,125,600</div>`)[0];
+                popup_726a25d1f1a2845bc2f32e3360e4b1cb.setContent(html_6199e20234fd1d91e84944048865af2d);
+            
+        
+
+        marker_4939b549812bd7c893fa32bcde2b80c0.bindPopup(popup_726a25d1f1a2845bc2f32e3360e4b1cb)
+        ;
+
+        
+    
+    
+            marker_4939b549812bd7c893fa32bcde2b80c0.bindTooltip(
+                `<div>
+                     Tommy Hilfiger — Flagship
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_4939b549812bd7c893fa32bcde2b80c0.setIcon(icon_723da5b3970fc7cd543269c5825fe3c9);
+            
+    
+            var marker_a59d2f9c177551b79cfbe0d94395b3f6 = L.marker(
+                [40.7258, -73.9981],
+                {
+}
+            ).addTo(feature_group_a15862e35d52715fcc0e2added7ae71b);
+        
+    
+            var icon_26b73cdabe840970087e859453894206 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "green",
+  "iconColor": "white",
+  "icon": "shopping-bag",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_6aee531896e9fe072f19aa254e37ccae = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_9d8b1eae1bb4c5677ee19dc454ed6ccb = $(`<div id="html_9d8b1eae1bb4c5677ee19dc454ed6ccb" style="width: 100.0%; height: 100.0%;"><b>Tommy Hilfiger SoHo</b><br>Brand: Tommy Hilfiger<br>Type: Full-Price<br>Tier: Tier 1 (Premium)<br>ZIP: 10012<br>Median HHI: $126,890<br>Median Home Value: $1,455,300</div>`)[0];
+                popup_6aee531896e9fe072f19aa254e37ccae.setContent(html_9d8b1eae1bb4c5677ee19dc454ed6ccb);
+            
+        
+
+        marker_a59d2f9c177551b79cfbe0d94395b3f6.bindPopup(popup_6aee531896e9fe072f19aa254e37ccae)
+        ;
+
+        
+    
+    
+            marker_a59d2f9c177551b79cfbe0d94395b3f6.bindTooltip(
+                `<div>
+                     Tommy Hilfiger — Full-Price
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_a59d2f9c177551b79cfbe0d94395b3f6.setIcon(icon_26b73cdabe840970087e859453894206);
+            
+    
+            var marker_85c1e90858771852c08692236520d80b = L.marker(
+                [41.8929, -87.6244],
+                {
+}
+            ).addTo(feature_group_a15862e35d52715fcc0e2added7ae71b);
+        
+    
+            var icon_0d7f0086b62ea37127c221153c544d83 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "green",
+  "iconColor": "white",
+  "icon": "shopping-bag",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_0144054e8e1484ce94489efd28c20cf8 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_016d49e721b7ccbd457cb9d7f41e7d1a = $(`<div id="html_016d49e721b7ccbd457cb9d7f41e7d1a" style="width: 100.0%; height: 100.0%;"><b>Tommy Hilfiger Chicago</b><br>Brand: Tommy Hilfiger<br>Type: Full-Price<br>Tier: Tier 1 (Premium)<br>ZIP: 60611<br>Median HHI: $126,812<br>Median Home Value: $655,500</div>`)[0];
+                popup_0144054e8e1484ce94489efd28c20cf8.setContent(html_016d49e721b7ccbd457cb9d7f41e7d1a);
+            
+        
+
+        marker_85c1e90858771852c08692236520d80b.bindPopup(popup_0144054e8e1484ce94489efd28c20cf8)
+        ;
+
+        
+    
+    
+            marker_85c1e90858771852c08692236520d80b.bindTooltip(
+                `<div>
+                     Tommy Hilfiger — Full-Price
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_85c1e90858771852c08692236520d80b.setIcon(icon_0d7f0086b62ea37127c221153c544d83);
+            
+    
+            var marker_c5b6da6e60ac6957e5b241b3de428874 = L.marker(
+                [25.7907, -80.1334],
+                {
+}
+            ).addTo(feature_group_a15862e35d52715fcc0e2added7ae71b);
+        
+    
+            var icon_811fb6ee8bd6dcfcf10c0bdca8f27a04 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "orange",
+  "iconColor": "white",
+  "icon": "shopping-bag",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_38ee46aeec7acd51baf7db35ab212441 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_de3d8dc33498c466463f21eece363115 = $(`<div id="html_de3d8dc33498c466463f21eece363115" style="width: 100.0%; height: 100.0%;"><b>Tommy Hilfiger Miami</b><br>Brand: Tommy Hilfiger<br>Type: Full-Price<br>Tier: Tier 2 (Mid-Market)<br>ZIP: 33139<br>Median HHI: $60,971<br>Median Home Value: $476,000</div>`)[0];
+                popup_38ee46aeec7acd51baf7db35ab212441.setContent(html_de3d8dc33498c466463f21eece363115);
+            
+        
+
+        marker_c5b6da6e60ac6957e5b241b3de428874.bindPopup(popup_38ee46aeec7acd51baf7db35ab212441)
+        ;
+
+        
+    
+    
+            marker_c5b6da6e60ac6957e5b241b3de428874.bindTooltip(
+                `<div>
+                     Tommy Hilfiger — Full-Price
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_c5b6da6e60ac6957e5b241b3de428874.setIcon(icon_811fb6ee8bd6dcfcf10c0bdca8f27a04);
+            
+    
+            var marker_2c293b001bf9e2fc2dd9d5d0f5edd418 = L.marker(
+                [34.0395, -118.2614],
+                {
+}
+            ).addTo(feature_group_a15862e35d52715fcc0e2added7ae71b);
+        
+    
+            var icon_dcdcfc774faab4e07a06075c05a620f6 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "orange",
+  "iconColor": "white",
+  "icon": "shopping-bag",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_e684779d8f321e0784a564e666788677 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_1e67dcac6f013c7d66c81bdd27eb57aa = $(`<div id="html_1e67dcac6f013c7d66c81bdd27eb57aa" style="width: 100.0%; height: 100.0%;"><b>Tommy Hilfiger LA</b><br>Brand: Tommy Hilfiger<br>Type: Full-Price<br>Tier: Tier 2 (Mid-Market)<br>ZIP: 90015<br>Median HHI: $61,959<br>Median Home Value: $904,900</div>`)[0];
+                popup_e684779d8f321e0784a564e666788677.setContent(html_1e67dcac6f013c7d66c81bdd27eb57aa);
+            
+        
+
+        marker_2c293b001bf9e2fc2dd9d5d0f5edd418.bindPopup(popup_e684779d8f321e0784a564e666788677)
+        ;
+
+        
+    
+    
+            marker_2c293b001bf9e2fc2dd9d5d0f5edd418.bindTooltip(
+                `<div>
+                     Tommy Hilfiger — Full-Price
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_2c293b001bf9e2fc2dd9d5d0f5edd418.setIcon(icon_dcdcfc774faab4e07a06075c05a620f6);
+            
+    
+            var marker_567fe60ad4ac2f6373172a662da7819f = L.marker(
+                [40.7649, -73.9635],
+                {
+}
+            ).addTo(feature_group_a15862e35d52715fcc0e2added7ae71b);
+        
+    
+            var icon_1b96538035fa876e55cb8a851fb38739 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "green",
+  "iconColor": "white",
+  "icon": "shopping-bag",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_ee39c5e16b95249b9630e830339a6048 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_0f33aa2637794453f259c0ab8fc37c96 = $(`<div id="html_0f33aa2637794453f259c0ab8fc37c96" style="width: 100.0%; height: 100.0%;"><b>Calvin Klein Flagship</b><br>Brand: Calvin Klein<br>Type: Flagship<br>Tier: Tier 1 (Premium)<br>ZIP: 10065<br>Median HHI: $158,276<br>Median Home Value: $1,522,200</div>`)[0];
+                popup_ee39c5e16b95249b9630e830339a6048.setContent(html_0f33aa2637794453f259c0ab8fc37c96);
+            
+        
+
+        marker_567fe60ad4ac2f6373172a662da7819f.bindPopup(popup_ee39c5e16b95249b9630e830339a6048)
+        ;
+
+        
+    
+    
+            marker_567fe60ad4ac2f6373172a662da7819f.bindTooltip(
+                `<div>
+                     Calvin Klein — Flagship
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_567fe60ad4ac2f6373172a662da7819f.setIcon(icon_1b96538035fa876e55cb8a851fb38739);
+            
+    
+            var marker_73ec64057e13a5a5e0ef12221dba23fa = L.marker(
+                [40.7258, -73.9981],
+                {
+}
+            ).addTo(feature_group_a15862e35d52715fcc0e2added7ae71b);
+        
+    
+            var icon_062b1aa6cdd3e8ae7ed94f9852aafc25 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "green",
+  "iconColor": "white",
+  "icon": "shopping-bag",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_63d6615cdd618472bb1b67a57a5059a9 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_0edd3c58b2278b94f9fc14178d14cc4c = $(`<div id="html_0edd3c58b2278b94f9fc14178d14cc4c" style="width: 100.0%; height: 100.0%;"><b>Calvin Klein SoHo</b><br>Brand: Calvin Klein<br>Type: Full-Price<br>Tier: Tier 1 (Premium)<br>ZIP: 10012<br>Median HHI: $126,890<br>Median Home Value: $1,455,300</div>`)[0];
+                popup_63d6615cdd618472bb1b67a57a5059a9.setContent(html_0edd3c58b2278b94f9fc14178d14cc4c);
+            
+        
+
+        marker_73ec64057e13a5a5e0ef12221dba23fa.bindPopup(popup_63d6615cdd618472bb1b67a57a5059a9)
+        ;
+
+        
+    
+    
+            marker_73ec64057e13a5a5e0ef12221dba23fa.bindTooltip(
+                `<div>
+                     Calvin Klein — Full-Price
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_73ec64057e13a5a5e0ef12221dba23fa.setIcon(icon_062b1aa6cdd3e8ae7ed94f9852aafc25);
+            
+    
+            var marker_663bb41d1b29a85b5a98047a892f71cf = L.marker(
+                [41.8929, -87.6244],
+                {
+}
+            ).addTo(feature_group_a15862e35d52715fcc0e2added7ae71b);
+        
+    
+            var icon_52c9ee63c906cebf7fcd701f78486b95 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "green",
+  "iconColor": "white",
+  "icon": "shopping-bag",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_8f5ed8426e6de960a65b106a3f6554a3 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_36941bff1395a85e3ca0c70f5528ba7b = $(`<div id="html_36941bff1395a85e3ca0c70f5528ba7b" style="width: 100.0%; height: 100.0%;"><b>Calvin Klein Chicago</b><br>Brand: Calvin Klein<br>Type: Full-Price<br>Tier: Tier 1 (Premium)<br>ZIP: 60611<br>Median HHI: $126,812<br>Median Home Value: $655,500</div>`)[0];
+                popup_8f5ed8426e6de960a65b106a3f6554a3.setContent(html_36941bff1395a85e3ca0c70f5528ba7b);
+            
+        
+
+        marker_663bb41d1b29a85b5a98047a892f71cf.bindPopup(popup_8f5ed8426e6de960a65b106a3f6554a3)
+        ;
+
+        
+    
+    
+            marker_663bb41d1b29a85b5a98047a892f71cf.bindTooltip(
+                `<div>
+                     Calvin Klein — Full-Price
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_663bb41d1b29a85b5a98047a892f71cf.setIcon(icon_52c9ee63c906cebf7fcd701f78486b95);
+            
+    
+            var marker_ddb2be21f83a82dc2f35549332189cfd = L.marker(
+                [29.745, -95.463],
+                {
+}
+            ).addTo(feature_group_a15862e35d52715fcc0e2added7ae71b);
+        
+    
+            var icon_82603174cb55844ca41674a132a3be1f = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "orange",
+  "iconColor": "white",
+  "icon": "shopping-bag",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_a99450f3292cd986c3e36901b675ba72 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_9987d99423bfe9792c0dc938a288de78 = $(`<div id="html_9987d99423bfe9792c0dc938a288de78" style="width: 100.0%; height: 100.0%;"><b>Calvin Klein Houston</b><br>Brand: Calvin Klein<br>Type: Full-Price<br>Tier: Tier 2 (Mid-Market)<br>ZIP: 77056<br>Median HHI: $97,097<br>Median Home Value: $809,900</div>`)[0];
+                popup_a99450f3292cd986c3e36901b675ba72.setContent(html_9987d99423bfe9792c0dc938a288de78);
+            
+        
+
+        marker_ddb2be21f83a82dc2f35549332189cfd.bindPopup(popup_a99450f3292cd986c3e36901b675ba72)
+        ;
+
+        
+    
+    
+            marker_ddb2be21f83a82dc2f35549332189cfd.bindTooltip(
+                `<div>
+                     Calvin Klein — Full-Price
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_ddb2be21f83a82dc2f35549332189cfd.setIcon(icon_82603174cb55844ca41674a132a3be1f);
+            
+    
+            feature_group_a15862e35d52715fcc0e2added7ae71b.addTo(map_67cd709749a5694c5c5c51607210d6bb);
+        
+    
+            var layer_control_437cdb155f78b7c7ce096d55df30cce9_layers = {
+                base_layers : {
+                    "cartodbdarkmatter" : tile_layer_73ce3a8e400b6d1f17b1ccecd1c2652f,
+                },
+                overlays :  {
+                    "Ralph Lauren" : feature_group_30791354b2f30c4ff0987af43c5cd343,
+                    "PVH Corp (Tommy Hilfiger / Calvin Klein)" : feature_group_a15862e35d52715fcc0e2added7ae71b,
+                },
+            };
+            let layer_control_437cdb155f78b7c7ce096d55df30cce9 = L.control.layers(
+                layer_control_437cdb155f78b7c7ce096d55df30cce9_layers.base_layers,
+                layer_control_437cdb155f78b7c7ce096d55df30cce9_layers.overlays,
+                {
+  "position": "topright",
+  "collapsed": true,
+  "autoZIndex": true,
+}
+            ).addTo(map_67cd709749a5694c5c5c51607210d6bb);
+
+        
+</script>
+</html>

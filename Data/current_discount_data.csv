@@ -1,0 +1,16 @@
+Brand,ProductName,OriginalPrice,SalePrice,DiscountPct,Retailer,Source
+Ralph Lauren,Polo Shirt (Classic Fit),110.0,76.99,30.0,ralphlauren.com,reference_market_data
+Ralph Lauren,Cable-Knit Sweater,198.0,138.6,30.0,ralphlauren.com,reference_market_data
+Ralph Lauren,Stretch Chino Pant,98.5,59.09,40.0,ralphlauren.com,reference_market_data
+Ralph Lauren,Oxford Shirt,125.0,87.5,30.0,ralphlauren.com,reference_market_data
+Ralph Lauren,Quilted Jacket,298.0,178.8,40.0,ralphlauren.com,reference_market_data
+Tommy Hilfiger,Essential T-Shirt,39.5,23.7,40.0,tommyhilfiger.com,reference_market_data
+Tommy Hilfiger,Stretch Slim Fit Shirt,69.5,41.7,40.0,tommyhilfiger.com,reference_market_data
+Tommy Hilfiger,Classic Hoodie,89.5,53.7,40.0,tommyhilfiger.com,reference_market_data
+Tommy Hilfiger,Straight Fit Jeans,79.5,55.65,30.0,tommyhilfiger.com,reference_market_data
+Tommy Hilfiger,Puffer Jacket,195.0,97.5,50.0,tommyhilfiger.com,reference_market_data
+Calvin Klein,Slim Fit Dress Shirt,79.5,47.7,40.0,calvinklein.us,reference_market_data
+Calvin Klein,Stretch Cotton T-Shirt 3-Pack,49.5,29.7,40.0,calvinklein.us,reference_market_data
+Calvin Klein,Modern Cotton Boxer Brief,34.0,23.8,30.0,calvinklein.us,reference_market_data
+Calvin Klein,Wool Blend Topcoat,350.0,175.0,50.0,calvinklein.us,reference_market_data
+Calvin Klein,Move 365 Joggers,89.5,53.7,40.0,calvinklein.us,reference_market_data
